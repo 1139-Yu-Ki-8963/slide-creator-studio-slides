@@ -20,18 +20,28 @@ main{max-width:1240px;margin:0 auto;padding:28px 24px 48px;display:grid;grid-tem
 .meta{margin:10px 0 0;font-size:13px;color:var(--sub)}
 .extras{margin:8px 0 0;padding:0;list-style:none;font-size:13px}
 .extras a{color:var(--sub)}
+.filter{max-width:1240px;margin:0 auto;padding:20px 24px 0;display:flex;gap:10px;flex-wrap:wrap}
+.filter button{font:inherit;font-size:15px;font-weight:700;padding:8px 18px;border-radius:999px;border:2px solid var(--ink);background:#FFFFFF;color:var(--ink);cursor:pointer}
+.filter button[aria-pressed="true"]{background:var(--ink);color:#FFFFFF}
+.tag{display:inline-block;margin-right:8px;padding:0 10px;border-radius:999px;border:1px solid var(--sub);font-size:12px;line-height:20px;color:var(--sub)}
+.card[hidden]{display:none}
 .open{display:block;margin:12px 20px 18px;padding:12px;border-radius:8px;background:var(--ink);color:#FFFFFF;text-align:center;font-weight:700;text-decoration:none}
 .open:active{transform:scale(.98)}
-@media (max-width:520px){header{padding:20px 18px}header h1{font-size:22px}main{padding:18px 14px 36px;grid-template-columns:1fr;gap:18px}}
+@media (max-width:520px){.filter{padding:16px 14px 0}header{padding:20px 18px}header h1{font-size:22px}main{padding:18px 14px 36px;grid-template-columns:1fr;gap:18px}}
 </style>
 </head>
 <body>
 <header>
 <h1>スライドライブラリ</h1>
-<p>slide-creator-studio で作り、公開したスライド 9 件。カードを押すと、スライドが開きます。← → でページを送ります。</p>
+<p>slide-creator-studio で作り、公開した資料のスライド。カードを押すと、スライドが開きます。← → でページを送ります。スライドの作り方を見せる見本は、「スライドの見本」で表示します。</p>
 </header>
+<nav class="filter" aria-label="表示する種類">
+<button type="button" data-show="資料" aria-pressed="true">資料(6)</button>
+<button type="button" data-show="見本" aria-pressed="false">スライドの見本(3)</button>
+<button type="button" data-show="すべて" aria-pressed="false">すべて(9)</button>
+</nav>
 <main>
-<article class="card">
+<article class="card" data-kind="資料">
 <a class="thumb" href="slides/2026-11-25_%E5%93%81%E8%B3%AA%E4%BF%9D%E8%A8%BC%E3%81%AE%E3%83%86%E3%82%B9%E3%83%88%E3%81%AE2%E3%81%A4%E3%81%AE%E8%BB%B8/%E5%93%81%E8%B3%AA%E4%BF%9D%E8%A8%BC%E3%81%AE%E3%83%86%E3%82%B9%E3%83%88%E3%81%AE%202%20%E3%81%A4%E3%81%AE%E8%BB%B8%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89.html" target="_blank" rel="noopener"><img src="thumbs/2026-11-25_%E5%93%81%E8%B3%AA%E4%BF%9D%E8%A8%BC%E3%81%AE%E3%83%86%E3%82%B9%E3%83%88%E3%81%AE2%E3%81%A4%E3%81%AE%E8%BB%B8.png" alt="品質保証のテストの 2 つの軸の 1 枚目" loading="lazy" width="960" height="540"></a>
 <div class="body">
 <h2>品質保証のテストの 2 つの軸</h2>
@@ -40,34 +50,34 @@ main{max-width:1240px;margin:0 auto;padding:28px 24px 48px;display:grid;grid-tem
 </div>
 <a class="open" href="slides/2026-11-25_%E5%93%81%E8%B3%AA%E4%BF%9D%E8%A8%BC%E3%81%AE%E3%83%86%E3%82%B9%E3%83%88%E3%81%AE2%E3%81%A4%E3%81%AE%E8%BB%B8/%E5%93%81%E8%B3%AA%E4%BF%9D%E8%A8%BC%E3%81%AE%E3%83%86%E3%82%B9%E3%83%88%E3%81%AE%202%20%E3%81%A4%E3%81%AE%E8%BB%B8%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89.html" target="_blank" rel="noopener">スライドを開く</a>
 </article>
-<article class="card">
+<article class="card" data-kind="見本" hidden>
 <a class="thumb" href="slides/2026-11-24_%E4%BC%9A%E5%93%A1%E3%82%B5%E3%82%A4%E3%83%88%E3%81%AE%E7%94%B3%E8%BE%BC%E3%81%AE%E7%94%BB%E9%9D%A2%E3%81%AE%E4%BD%9C%E3%82%8A%E7%9B%B4%E3%81%97%E3%81%AE%E6%8F%90%E6%A1%88/%E4%BC%9A%E5%93%A1%E3%82%B5%E3%82%A4%E3%83%88%E3%81%AE%E7%94%B3%E8%BE%BC%E3%81%AE%E7%94%BB%E9%9D%A2%E3%81%AE%E4%BD%9C%E3%82%8A%E7%9B%B4%E3%81%97%E3%81%AE%E6%8F%90%E6%A1%88%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89.html" target="_blank" rel="noopener"><img src="thumbs/2026-11-24_%E4%BC%9A%E5%93%A1%E3%82%B5%E3%82%A4%E3%83%88%E3%81%AE%E7%94%B3%E8%BE%BC%E3%81%AE%E7%94%BB%E9%9D%A2%E3%81%AE%E4%BD%9C%E3%82%8A%E7%9B%B4%E3%81%97%E3%81%AE%E6%8F%90%E6%A1%88.png" alt="会員サイトの申込の画面の作り直しの提案の 1 枚目" loading="lazy" width="960" height="540"></a>
 <div class="body">
 <h2>会員サイトの申込の画面の作り直しの提案</h2>
-<p class="meta">2026-11-24 ・ 19 枚</p>
+<p class="meta"><span class="tag">見本</span>2026-11-24 ・ 19 枚</p>
 
 </div>
 <a class="open" href="slides/2026-11-24_%E4%BC%9A%E5%93%A1%E3%82%B5%E3%82%A4%E3%83%88%E3%81%AE%E7%94%B3%E8%BE%BC%E3%81%AE%E7%94%BB%E9%9D%A2%E3%81%AE%E4%BD%9C%E3%82%8A%E7%9B%B4%E3%81%97%E3%81%AE%E6%8F%90%E6%A1%88/%E4%BC%9A%E5%93%A1%E3%82%B5%E3%82%A4%E3%83%88%E3%81%AE%E7%94%B3%E8%BE%BC%E3%81%AE%E7%94%BB%E9%9D%A2%E3%81%AE%E4%BD%9C%E3%82%8A%E7%9B%B4%E3%81%97%E3%81%AE%E6%8F%90%E6%A1%88%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89.html" target="_blank" rel="noopener">スライドを開く</a>
 </article>
-<article class="card">
+<article class="card" data-kind="見本" hidden>
 <a class="thumb" href="slides/2026-11-21_%E6%8E%A8%E5%A5%A8%E3%81%8C%E5%88%86%E3%81%8B%E3%82%8C%E3%82%8B%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%AE%E4%B8%A6%E3%81%B9%E6%96%B9%E3%81%AE%E8%A6%8B%E6%9C%AC/%E6%8E%A8%E5%A5%A8%E3%81%8C%E5%88%86%E3%81%8B%E3%82%8C%E3%82%8B%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%AE%E4%B8%A6%E3%81%B9%E6%96%B9%E3%81%AE%E8%A6%8B%E6%9C%AC%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89.html" target="_blank" rel="noopener"><img src="thumbs/2026-11-21_%E6%8E%A8%E5%A5%A8%E3%81%8C%E5%88%86%E3%81%8B%E3%82%8C%E3%82%8B%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%AE%E4%B8%A6%E3%81%B9%E6%96%B9%E3%81%AE%E8%A6%8B%E6%9C%AC.png" alt="推奨が分かれるページの並べ方の見本の 1 枚目" loading="lazy" width="960" height="540"></a>
 <div class="body">
 <h2>推奨が分かれるページの並べ方の見本</h2>
-<p class="meta">2026-11-21 ・ 8 枚</p>
+<p class="meta"><span class="tag">見本</span>2026-11-21 ・ 8 枚</p>
 <ul class="extras"><li><a href="slides/2026-11-21_%E6%8E%A8%E5%A5%A8%E3%81%8C%E5%88%86%E3%81%8B%E3%82%8C%E3%82%8B%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%AE%E4%B8%A6%E3%81%B9%E6%96%B9%E3%81%AE%E8%A6%8B%E6%9C%AC/%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%90%E3%82%B9%E3%81%AE%E8%A6%8B%E6%9C%AC.html" target="_blank" rel="noopener">キャンバスの見本.html</a></li></ul>
 </div>
 <a class="open" href="slides/2026-11-21_%E6%8E%A8%E5%A5%A8%E3%81%8C%E5%88%86%E3%81%8B%E3%82%8C%E3%82%8B%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%AE%E4%B8%A6%E3%81%B9%E6%96%B9%E3%81%AE%E8%A6%8B%E6%9C%AC/%E6%8E%A8%E5%A5%A8%E3%81%8C%E5%88%86%E3%81%8B%E3%82%8C%E3%82%8B%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%AE%E4%B8%A6%E3%81%B9%E6%96%B9%E3%81%AE%E8%A6%8B%E6%9C%AC%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89.html" target="_blank" rel="noopener">スライドを開く</a>
 </article>
-<article class="card">
+<article class="card" data-kind="見本" hidden>
 <a class="thumb" href="slides/2026-11-20_%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B%E8%A6%8B%E3%81%9B%E6%96%B9%E3%81%AE%E5%9E%8B%E3%81%AE%E5%80%99%E8%A3%9C/%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B%E8%A6%8B%E3%81%9B%E6%96%B9%E3%81%AE%E5%9E%8B%E3%81%AE%E5%80%99%E8%A3%9C%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89.html" target="_blank" rel="noopener"><img src="thumbs/2026-11-20_%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B%E8%A6%8B%E3%81%9B%E6%96%B9%E3%81%AE%E5%9E%8B%E3%81%AE%E5%80%99%E8%A3%9C.png" alt="追加する見せ方の型の候補の 1 枚目" loading="lazy" width="960" height="540"></a>
 <div class="body">
 <h2>追加する見せ方の型の候補</h2>
-<p class="meta">2026-11-20 ・ 13 枚</p>
+<p class="meta"><span class="tag">見本</span>2026-11-20 ・ 13 枚</p>
 
 </div>
 <a class="open" href="slides/2026-11-20_%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B%E8%A6%8B%E3%81%9B%E6%96%B9%E3%81%AE%E5%9E%8B%E3%81%AE%E5%80%99%E8%A3%9C/%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B%E8%A6%8B%E3%81%9B%E6%96%B9%E3%81%AE%E5%9E%8B%E3%81%AE%E5%80%99%E8%A3%9C%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89.html" target="_blank" rel="noopener">スライドを開く</a>
 </article>
-<article class="card">
+<article class="card" data-kind="資料">
 <a class="thumb" href="slides/2026-11-19_PoC%E3%82%92%E5%89%8D%E6%8F%90%E3%81%AB%E3%81%97%E3%81%9F%E5%9F%BA%E6%9C%AC%E8%A8%AD%E8%A8%88%E6%9B%B8%E3%81%AE%E7%AE%A1%E7%90%86/PoC%E3%82%92%E5%89%8D%E6%8F%90%E3%81%AB%E3%81%97%E3%81%9F%E5%9F%BA%E6%9C%AC%E8%A8%AD%E8%A8%88%E6%9B%B8%E3%81%AE%E7%AE%A1%E7%90%86%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89.html" target="_blank" rel="noopener"><img src="thumbs/2026-11-19_PoC%E3%82%92%E5%89%8D%E6%8F%90%E3%81%AB%E3%81%97%E3%81%9F%E5%9F%BA%E6%9C%AC%E8%A8%AD%E8%A8%88%E6%9B%B8%E3%81%AE%E7%AE%A1%E7%90%86.png" alt="PoCを前提にした基本設計書の管理の 1 枚目" loading="lazy" width="960" height="540"></a>
 <div class="body">
 <h2>PoCを前提にした基本設計書の管理</h2>
@@ -76,7 +86,7 @@ main{max-width:1240px;margin:0 auto;padding:28px 24px 48px;display:grid;grid-tem
 </div>
 <a class="open" href="slides/2026-11-19_PoC%E3%82%92%E5%89%8D%E6%8F%90%E3%81%AB%E3%81%97%E3%81%9F%E5%9F%BA%E6%9C%AC%E8%A8%AD%E8%A8%88%E6%9B%B8%E3%81%AE%E7%AE%A1%E7%90%86/PoC%E3%82%92%E5%89%8D%E6%8F%90%E3%81%AB%E3%81%97%E3%81%9F%E5%9F%BA%E6%9C%AC%E8%A8%AD%E8%A8%88%E6%9B%B8%E3%81%AE%E7%AE%A1%E7%90%86%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89.html" target="_blank" rel="noopener">スライドを開く</a>
 </article>
-<article class="card">
+<article class="card" data-kind="資料">
 <a class="thumb" href="slides/2026-11-16_AI%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%81%AE%E8%AA%A4%E3%82%8A%E3%82%92%E6%AD%A2%E3%82%81%E3%82%8B%E5%B1%A4%E3%81%AE%E5%BD%A2/AI%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%81%AE%E8%AA%A4%E3%82%8A%E3%82%92%E6%AD%A2%E3%82%81%E3%82%8B%E5%B1%A4%E3%81%AE%E5%BD%A2%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89.html" target="_blank" rel="noopener"><img src="thumbs/2026-11-16_AI%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%81%AE%E8%AA%A4%E3%82%8A%E3%82%92%E6%AD%A2%E3%82%81%E3%82%8B%E5%B1%A4%E3%81%AE%E5%BD%A2.png" alt="AIエージェントの誤りを止める層の形の 1 枚目" loading="lazy" width="960" height="540"></a>
 <div class="body">
 <h2>AIエージェントの誤りを止める層の形</h2>
@@ -85,7 +95,7 @@ main{max-width:1240px;margin:0 auto;padding:28px 24px 48px;display:grid;grid-tem
 </div>
 <a class="open" href="slides/2026-11-16_AI%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%81%AE%E8%AA%A4%E3%82%8A%E3%82%92%E6%AD%A2%E3%82%81%E3%82%8B%E5%B1%A4%E3%81%AE%E5%BD%A2/AI%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%81%AE%E8%AA%A4%E3%82%8A%E3%82%92%E6%AD%A2%E3%82%81%E3%82%8B%E5%B1%A4%E3%81%AE%E5%BD%A2%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89.html" target="_blank" rel="noopener">スライドを開く</a>
 </article>
-<article class="card">
+<article class="card" data-kind="資料">
 <a class="thumb" href="slides/2026-11-14_%E7%90%86%E6%83%B3%E3%81%AEAI%E9%A7%86%E5%8B%95%E9%96%8B%E7%99%BA%E3%83%95%E3%83%AD%E3%83%BC/%E7%90%86%E6%83%B3%E3%81%AEAI%E9%A7%86%E5%8B%95%E9%96%8B%E7%99%BA%E3%83%95%E3%83%AD%E3%83%BC%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89.html" target="_blank" rel="noopener"><img src="thumbs/2026-11-14_%E7%90%86%E6%83%B3%E3%81%AEAI%E9%A7%86%E5%8B%95%E9%96%8B%E7%99%BA%E3%83%95%E3%83%AD%E3%83%BC.png" alt="理想のAI駆動開発フローの 1 枚目" loading="lazy" width="960" height="540"></a>
 <div class="body">
 <h2>理想のAI駆動開発フロー</h2>
@@ -94,7 +104,7 @@ main{max-width:1240px;margin:0 auto;padding:28px 24px 48px;display:grid;grid-tem
 </div>
 <a class="open" href="slides/2026-11-14_%E7%90%86%E6%83%B3%E3%81%AEAI%E9%A7%86%E5%8B%95%E9%96%8B%E7%99%BA%E3%83%95%E3%83%AD%E3%83%BC/%E7%90%86%E6%83%B3%E3%81%AEAI%E9%A7%86%E5%8B%95%E9%96%8B%E7%99%BA%E3%83%95%E3%83%AD%E3%83%BC%E3%82%B9%E3%83%A9%E3%82%A4%E3%83%89.html" target="_blank" rel="noopener">スライドを開く</a>
 </article>
-<article class="card">
+<article class="card" data-kind="資料">
 <a class="thumb" href="slides/2026-11-14_AI%E9%A7%86%E5%8B%95%E9%96%8B%E7%99%BA%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E8%B3%87%E6%96%99%E3%83%9E%E3%83%83%E3%83%97/AI%E9%A7%86%E5%8B%95%E9%96%8B%E7%99%BA%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E8%B3%87%E6%96%99%E3%83%9E%E3%83%83%E3%83%97.html" target="_blank" rel="noopener"><img src="thumbs/2026-11-14_AI%E9%A7%86%E5%8B%95%E9%96%8B%E7%99%BA%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E8%B3%87%E6%96%99%E3%83%9E%E3%83%83%E3%83%97.png" alt="AI 駆動開発フローの資料マップの 1 枚目" loading="lazy" width="960" height="540"></a>
 <div class="body">
 <h2>AI 駆動開発フローの資料マップ</h2>
@@ -104,5 +114,16 @@ main{max-width:1240px;margin:0 auto;padding:28px 24px 48px;display:grid;grid-tem
 <a class="open" href="slides/2026-11-14_AI%E9%A7%86%E5%8B%95%E9%96%8B%E7%99%BA%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E8%B3%87%E6%96%99%E3%83%9E%E3%83%83%E3%83%97/AI%E9%A7%86%E5%8B%95%E9%96%8B%E7%99%BA%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E8%B3%87%E6%96%99%E3%83%9E%E3%83%83%E3%83%97.html" target="_blank" rel="noopener">スライドを開く</a>
 </article>
 </main>
+<script>
+var buttons = document.querySelectorAll('.filter button');
+function show(kind) {
+  buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.show === kind)); });
+  document.querySelectorAll('.card').forEach(function (c) { c.hidden = kind !== 'すべて' && c.dataset.kind !== kind; });
+  history.replaceState(null, '', kind === '資料' ? location.pathname : '#' + encodeURIComponent(kind));
+}
+buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.show); }); });
+var start = decodeURIComponent(location.hash.slice(1));
+show(start === '見本' || start === 'すべて' ? start : '資料');
+</script>
 </body>
 </html>

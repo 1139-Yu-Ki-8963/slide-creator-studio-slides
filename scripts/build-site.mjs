@@ -14,6 +14,8 @@ const home = os.homedir();
 const src = process.argv[2] ?? path.join(home, "github-public", "agent-toolkit", "payload", "slide-creator-studio", "slides");
 const outSlides = path.join(root, "slides");
 const chrome = process.env.CHROME_PATH;
+// 見本(スライドの作り方を見せる、中身が架空の例)のフォルダの一覧。ここにないフォルダは資料とする。
+const samples = new Set(JSON.parse(fs.readFileSync(path.join(root, "samples.json"), "utf8"))["見本"]);
 
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const href = (...parts) => parts.map(encodeURIComponent).join("/");
@@ -28,6 +30,7 @@ function readBundle(html) {
 }
 
 const folders = fs.readdirSync(src).filter((d) => /^\d{4}-\d{2}-\d{2}_/.test(d) && fs.statSync(path.join(src, d)).isDirectory()).sort().reverse();
+for (const d of samples) if (!folders.includes(d)) throw new Error(`samples.json のフォルダが公開の側にない: ${d}`);
 fs.rmSync(outSlides, { recursive: true, force: true });
 const cards = [];
 const skipped = [];
@@ -56,6 +59,7 @@ for (const dir of folders) {
 
   cards.push({
     dir, main, title,
+    kind: samples.has(dir) ? "見本" : "資料",
     date: dir.slice(0, 10),
     pages: bundle ? bundle.length : null,
     extras: files.filter((f) => f !== main),
@@ -68,11 +72,13 @@ for (const f of fs.existsSync(path.join(root, "thumbs")) ? fs.readdirSync(path.j
   if (!cards.some((c) => `${c.dir}.png` === f)) fs.rmSync(path.join(root, "thumbs", f));
 }
 
-const card = (c) => `<article class="card">
+const count = (k) => cards.filter((c) => c.kind === k).length;
+
+const card = (c) => `<article class="card" data-kind="${c.kind}"${c.kind === "見本" ? " hidden" : ""}>
 <a class="thumb" href="${href("slides", c.dir, c.main)}" target="_blank" rel="noopener">${c.thumb ? `<img src="${href("thumbs", `${c.dir}.png`)}" alt="${esc(c.title)}の 1 枚目" loading="lazy" width="960" height="540">` : ""}</a>
 <div class="body">
 <h2>${esc(c.title)}</h2>
-<p class="meta">${c.date}${c.pages ? ` ・ ${c.pages} 枚` : ""}</p>
+<p class="meta">${c.kind === "見本" ? '<span class="tag">見本</span>' : ""}${c.date}${c.pages ? ` ・ ${c.pages} 枚` : ""}</p>
 ${c.extras.length ? `<ul class="extras">${c.extras.map((f) => `<li><a href="${href("slides", c.dir, f)}" target="_blank" rel="noopener">${esc(f)}</a></li>`).join("")}</ul>` : ""}
 </div>
 <a class="open" href="${href("slides", c.dir, c.main)}" target="_blank" rel="noopener">スライドを開く</a>
@@ -100,19 +106,40 @@ main{max-width:1240px;margin:0 auto;padding:28px 24px 48px;display:grid;grid-tem
 .meta{margin:10px 0 0;font-size:13px;color:var(--sub)}
 .extras{margin:8px 0 0;padding:0;list-style:none;font-size:13px}
 .extras a{color:var(--sub)}
+.filter{max-width:1240px;margin:0 auto;padding:20px 24px 0;display:flex;gap:10px;flex-wrap:wrap}
+.filter button{font:inherit;font-size:15px;font-weight:700;padding:8px 18px;border-radius:999px;border:2px solid var(--ink);background:#FFFFFF;color:var(--ink);cursor:pointer}
+.filter button[aria-pressed="true"]{background:var(--ink);color:#FFFFFF}
+.tag{display:inline-block;margin-right:8px;padding:0 10px;border-radius:999px;border:1px solid var(--sub);font-size:12px;line-height:20px;color:var(--sub)}
+.card[hidden]{display:none}
 .open{display:block;margin:12px 20px 18px;padding:12px;border-radius:8px;background:var(--ink);color:#FFFFFF;text-align:center;font-weight:700;text-decoration:none}
 .open:active{transform:scale(.98)}
-@media (max-width:520px){header{padding:20px 18px}header h1{font-size:22px}main{padding:18px 14px 36px;grid-template-columns:1fr;gap:18px}}
+@media (max-width:520px){.filter{padding:16px 14px 0}header{padding:20px 18px}header h1{font-size:22px}main{padding:18px 14px 36px;grid-template-columns:1fr;gap:18px}}
 </style>
 </head>
 <body>
 <header>
 <h1>スライドライブラリ</h1>
-<p>slide-creator-studio で作り、公開したスライド ${cards.length} 件。カードを押すと、スライドが開きます。← → でページを送ります。</p>
+<p>slide-creator-studio で作り、公開した資料のスライド。カードを押すと、スライドが開きます。← → でページを送ります。スライドの作り方を見せる見本は、「スライドの見本」で表示します。</p>
 </header>
+<nav class="filter" aria-label="表示する種類">
+<button type="button" data-show="資料" aria-pressed="true">資料(${count("資料")})</button>
+<button type="button" data-show="見本" aria-pressed="false">スライドの見本(${count("見本")})</button>
+<button type="button" data-show="すべて" aria-pressed="false">すべて(${cards.length})</button>
+</nav>
 <main>
 ${cards.map(card).join("\n")}
 </main>
+<script>
+var buttons = document.querySelectorAll('.filter button');
+function show(kind) {
+  buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.show === kind)); });
+  document.querySelectorAll('.card').forEach(function (c) { c.hidden = kind !== 'すべて' && c.dataset.kind !== kind; });
+  history.replaceState(null, '', kind === '資料' ? location.pathname : '#' + encodeURIComponent(kind));
+}
+buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.show); }); });
+var start = decodeURIComponent(location.hash.slice(1));
+show(start === '見本' || start === 'すべて' ? start : '資料');
+</script>
 </body>
 </html>
 `;
