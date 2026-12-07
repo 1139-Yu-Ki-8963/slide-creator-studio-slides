@@ -53,7 +53,10 @@ for (const dir of folders) {
   if (chrome) {
     const page = path.join(os.tmpdir(), `thumb-${process.pid}.html`);
     fs.writeFileSync(page, first);
-    const r = spawnSync(chrome, ["--disable-gpu", "--hide-scrollbars", "--window-size=1920,1080", "--force-device-scale-factor=0.5", "--virtual-time-budget=8000", `--user-data-dir=${path.join(os.tmpdir(), "build-site-profile")}`, `--screenshot=${thumb}`, `file://${page}`], { encoding: "utf8" });
+    // --headless は、画面を持つ版の Chrome を渡したときにも、ウィンドウを開かずに終わらせるため。
+    // timeout は、ブラウザが終わらないときに、1 枚あたり 60 秒で止めて、エラーにするため。
+    const r = spawnSync(chrome, ["--headless", "--disable-gpu", "--hide-scrollbars", "--window-size=1920,1080", "--force-device-scale-factor=0.5", "--virtual-time-budget=8000", `--user-data-dir=${path.join(os.tmpdir(), "build-site-profile")}`, `--screenshot=${thumb}`, `file://${page}`], { encoding: "utf8", timeout: 60000 });
+    if (r.error) throw new Error(`サムネイルを作るブラウザが 60 秒で終わらない: ${dir}\n${r.error.message}`);
     if (!fs.existsSync(thumb)) throw new Error(`サムネイルを作れない: ${dir}\n${r.stderr}`);
   }
 
