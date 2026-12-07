@@ -84,7 +84,7 @@ const card = (c) => `<article class="card" data-kind="${c.kind}"${c.kind === "�
 <p class="meta">${c.kind === "見本" ? '<span class="tag">見本</span>' : ""}${c.date}${c.pages ? ` ・ ${c.pages} 枚` : ""}</p>
 ${c.extras.length ? `<ul class="extras">${c.extras.map((f) => `<li><a href="${href("slides", c.dir, f)}" target="_blank" rel="noopener">${esc(f)}</a></li>`).join("")}</ul>` : ""}
 </div>
-<a class="open" href="${href("slides", c.dir, c.main)}" target="_blank" rel="noopener">スライドを開く</a>
+<a class="open" href="${href("slides", c.dir, c.main)}" download="${esc(c.main)}">ダウンロード</a>
 </article>`;
 
 const index = `<!doctype html>
@@ -122,7 +122,7 @@ main{max-width:1240px;margin:0 auto;padding:28px 24px 48px;display:grid;grid-tem
 <body>
 <header>
 <h1>スライドライブラリ</h1>
-<p>slide-creator-studio で作り、公開した資料のスライド。カードを押すと、スライドが開きます。← → でページを送ります。スライドの作り方を見せる見本は、「スライドの見本」で表示します。</p>
+<p>slide-creator-studio で作り、公開した資料のスライド。サムネイルを押すと、スライドが新しいタブで開きます。← → でページを送ります。「ダウンロード」を押すと、スライドの HTML のファイルが 1 つ保存されます。スライドの作り方を見せる見本は、「スライドの見本」で表示します。</p>
 </header>
 <nav class="filter" aria-label="表示する種類">
 <button type="button" data-show="資料" aria-pressed="true">資料(${count("資料")})</button>
